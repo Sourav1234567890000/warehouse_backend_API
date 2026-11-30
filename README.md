@@ -227,13 +227,51 @@ warehouse
 - [x] Shuttle model
 - [x] OccupancyHistory model
 - [x] Initial warehouse migrations generated and applied
-
     warehouse/seed
     - [x] Idempotent warehouse seed command
     - [x] Initialize all 25 warehouse locations (A1–E5)
     - [x] Configure A1 as the transfer point
     - [x] Initialize the default shuttle (SHUTTLE-01)
+- [x] Authenticated warehouse location listing API (GET /api/warehouse/locations/)
+- [x] Authenticated shuttle status API (GET /api/warehouse/shuttle/)
 
+Pallet loading
+- [x] Load pallet API with Admin/Technician authorization
+- [x] Validate destination existence, transfer-point restriction and occupancy
+- [x] Validate duplicate pallet numbers and barcodes
+- [x] Create Item and Pallet records and assign destination
+- [x] Atomic database transaction for pallet loading
+- [x] Test successful pallet loading
+- [x] Test all five loading failure scenarios
+pallet unloading
+- [x] Unload pallet API (POST /api/warehouse/unload/)
+- [x] Admin/Technician authorization for pallet unloading
+- [x] Validate location existence, transfer-point restriction and occupancy
+- [x] Mark unloaded pallet as UNLOADED and clear storage location
+- [x] Test successful pallet unloading
+- [x] Test unload failure: nonexistent location
+- [x] Test unload failure: transfer point A1
+- [x] Test unload failure: empty location
+- [x] Current occupancy statistics service
+- [x] Exclude transfer point A1 from storage capacity
+Occupancy and histoy dash
+- [x] Occupied and free location counts
+- [x] Occupancy dashboard API (GET /api/warehouse/dashboard/occupancy/)
+- [x] Admin/Auditor authorization for occupancy dashboard
+- [x] Test dashboard access with authorized and unauthorized roles
+- [x] Daily occupancy snapshot service
+- [x] One snapshot per day using update_or_create
+- [x] Configure Django timezone to Asia/Kolkata
+- [x] Verify duplicate snapshots are prevented
+- [x] Occupancy history retrieval service (last 7 calendar days)
+- [x] Occupancy history serializer
+- [x] Occupancy history API (GET /api/warehouse/dashboard/history/)
+- [x] Admin/Auditor authorization for occupancy history
+- [x] Test authorized and unauthorized access
+Daily snapshot
+- [x] Daily occupancy snapshot management command
+- [x] Test management command execution
+- [x] Verify daily snapshot idempotency
 
 ### Pending Implementation
 

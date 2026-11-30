@@ -103,3 +103,9 @@ GET /api/accounts/technician-only/ — TECHNICIAN only.
 GET /api/accounts/admin-or-auditor/ — ADMIN and AUDITOR.
 GET /api/accounts/admin-or-technician/ — ADMIN and TECHNICIAN.
 
+## 8. Warehouse API Endpoints
+- GET /api/warehouse/locations/ — List all warehouse locations with occupancy and pallet details. All authenticated users.
+- GET /api/warehouse/shuttle/ — View shuttle status. All authenticated users.
+- POST /api/warehouse/load/ — Load a pallet into an available storage location. ADMIN and TECHNICIAN.
+- POST /api/warehouse/unload/ — Unload a pallet from an occupied location. ADMIN and TECHNICIAN.
+
