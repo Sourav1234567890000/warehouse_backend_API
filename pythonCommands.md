@@ -52,3 +52,11 @@ python manage.py runserver
 git status
 git add .
 git commit -m "chore: initialize Django backend project"
+
+| Feature                |Admin | Auditor | Technician |
+| View warehouse map     | Yes  | Yes     | Yes |
+| View pallet details    | Yes  | Yes     | Yes |
+| View shuttle status    | Yes  | Yes     | Yes |
+| View auditor dashboard | Yes  | Yes     | No  |
+| Load/unload pallets    | Yes  | No      | Yes |
+| Manage users           | Yes  | No      | No  |

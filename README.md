@@ -200,6 +200,12 @@ Invalid configurations were rejected before database operations began.
 - [x] Added atomic database transactions.
 - [x] Implemented repeatable demo user creation and updates.
 - [x] Tested successful seeding and invalid credential scenarios.
+- [X] Custom DRF permission classes.
+- [X] Admin-only API view.
+- [X] JWT authentication + role authorization.
+- [X] Verified admin access and auditor/technician rejection.
+- [x] Verified admin access (200 OK).
+- [x] Verified auditor and technician rejection (403 Forbidden). 
 
 ### Pending Implementation
 
