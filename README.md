@@ -90,6 +90,8 @@ Passwords must contain 12–128 characters and must not contain whitespace.
 
 Never commit actual credentials to version control.
 
+
+
 ### 6. Apply database migrations
 
 
@@ -145,7 +147,7 @@ A custom Django management command is available to create the three evaluation a
 
 ### Environment Variables
 
-The command reads six environment variables:
+The seed command reads six environment variables:
 
 - `EVAL_ADMIN_USERNAME`
 - `EVAL_ADMIN_PASSWORD`
@@ -153,6 +155,10 @@ The command reads six environment variables:
 - `EVAL_AUDITOR_PASSWORD`
 - `EVAL_TECHNICIAN_USERNAME`
 - `EVAL_TECHNICIAN_PASSWORD`
+
+Django database configuration:
+
+- `SQLITE_PATH`: Optional path to the SQLite database file. Defaults to `db.sqlite3` in the backend project directory when not provided.
 
 ### Validation and Security
 
@@ -289,6 +295,9 @@ Admin-user-management
 - [x] Verify deactivated user cannot log in
 - [x] Verify password reset (new password works, old password rejected)
 
+SQLlite DB
+- [x] Support custom SQLite database path through SQLITE_PATH
+- [x] Verify migrations using a separate SQLite database
 
 ### Pending Implementation
 
