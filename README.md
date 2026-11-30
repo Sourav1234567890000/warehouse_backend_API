@@ -184,10 +184,15 @@ Invalid configurations were rejected before database operations began.
 - [x] Django REST Framework installation.
 - [x] Django project initialized.
 - [x] Accounts application created and registered.
+
+custom user
 - [x] Custom `WarehouseUser` model created using `AbstractUser`.
 - [x] Roles defined: ADMIN, AUDITOR, TECHNICIAN.
 - [x] `AUTH_USER_MODEL` configured.
+
 - [x] Initial database migrations applied successfully.
+
+JWT-RBAC
 - [x] Installed Django REST Framework SimpleJWT.
 - [x] Configured JWT authentication.
 - [x] Added login endpoint (`/api/token/`).
@@ -214,6 +219,21 @@ Invalid configurations were rejected before database operations began.
 - [x] Implemented combined permissions for ADMIN/AUDITOR and ADMIN/TECHNICIAN.
 - [x] Created individual-role and combined-role protected API endpoints.
 - [x] Tested all five endpoints against all three demo roles (15 authorization checks).
+
+warehouse
+- [x] Item model
+- [x] Pallet model with item relationship and stock status
+- [x] StorageLocation model with pallet relationship
+- [x] Shuttle model
+- [x] OccupancyHistory model
+- [x] Initial warehouse migrations generated and applied
+
+    warehouse/seed
+    - [x] Idempotent warehouse seed command
+    - [x] Initialize all 25 warehouse locations (A1–E5)
+    - [x] Configure A1 as the transfer point
+    - [x] Initialize the default shuttle (SHUTTLE-01)
+
 
 ### Pending Implementation
 
