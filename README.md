@@ -1,0 +1,215 @@
+# Warehouse Management API
+
+Backend application for the Warehouse Management System, built using Django and Django REST Framework.
+
+## Tech Stack
+
+- Python 3.12
+- Django 6.1.3
+- Django REST Framework 3.18.3
+- Django REST Framework SimpleJWT
+- python-dotenv
+- SQLite
+
+## Project Structure
+
+text
+warehouse_backend/
+├── accounts/
+│   ├── management/
+│   │   └── commands/
+│   │       └── seed_demo.py
+│   ├── migrations/
+│   ├── models.py
+│   ├── admin.py
+│   └── apps.py
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+├── venv/
+├── .env
+├── .env.example
+├── .gitignore
+├── manage.py
+├── requirements.txt
+└── README.md
+
+
+## Prerequisites
+
+- Python 3.12+
+- pip
+
+## Local Setup
+
+### 1. Clone the repository
+
+
+git clone <repository-url>
+cd warehouse_backend
+
+
+### 2. Create a virtual environment
+
+
+python3 -m venv venv
+
+
+### 3. Activate the virtual environment
+
+
+source venv/bin/activate
+
+
+### 4. Install dependencies
+
+
+pip install -r requirements.txt
+
+
+### 5. Configure environment variables
+
+Create a `.env` file in the backend root directory.
+
+Configure the following variables:
+
+env
+EVAL_ADMIN_USERNAME=demo_admin
+EVAL_ADMIN_PASSWORD=
+
+EVAL_AUDITOR_USERNAME=demo_auditor
+EVAL_AUDITOR_PASSWORD=
+
+EVAL_TECHNICIAN_USERNAME=demo_technician
+EVAL_TECHNICIAN_PASSWORD=
+
+
+Passwords must contain 12–128 characters and must not contain whitespace.
+
+Never commit actual credentials to version control.
+
+### 6. Apply database migrations
+
+
+python manage.py migrate
+
+
+### 7. Seed demo users
+
+
+python manage.py seed_demo
+
+
+This command creates or updates the three evaluation accounts using the configured environment variables.
+
+### 8. Start the development server
+
+
+python manage.py runserver
+
+
+The backend will be available at:
+
+http://127.0.0.1:8000/
+
+## Authentication
+
+Authentication is implemented using Django REST Framework and SimpleJWT.
+
+### JWT Endpoints
+
+| Method | Endpoint | Purpose |
+
+| POST | `/api/token/` | Obtain access and refresh tokens |
+| POST | `/api/token/refresh/` | Refresh an access token |
+
+JWT authentication has been configured as the default authentication mechanism in Django REST Framework.
+
+### User Model
+
+The application uses a custom `WarehouseUser` model extending Django's `AbstractUser`.
+
+Supported application roles:
+
+- `ADMIN`
+- `AUDITOR`
+- `TECHNICIAN`
+
+Application roles are separate from Django's built-in staff and superuser permissions.
+
+## Demo User Seeding
+
+A custom Django management command is available to create the three evaluation accounts.
+
+### Environment Variables
+
+The command reads six environment variables:
+
+- `EVAL_ADMIN_USERNAME`
+- `EVAL_ADMIN_PASSWORD`
+- `EVAL_AUDITOR_USERNAME`
+- `EVAL_AUDITOR_PASSWORD`
+- `EVAL_TECHNICIAN_USERNAME`
+- `EVAL_TECHNICIAN_PASSWORD`
+
+### Validation and Security
+
+- All six environment variables are required.
+- Passwords must contain 12–128 characters.
+- Passwords containing whitespace are rejected.
+- Demo usernames must be unique.
+- Passwords are hashed using Django's `set_password()`.
+- Existing demo accounts are updated rather than duplicated.
+- Database operations use `transaction.atomic()` to prevent partial updates.
+- Credentials are not hardcoded in the source code.
+
+### Verification
+
+The seed command was tested successfully.
+
+The following invalid scenarios were tested:
+
+1. Empty admin username.
+2. Auditor password containing whitespace.
+3. Technician password shorter than 12 characters.
+
+Invalid configurations were rejected before database operations began.
+
+## Current Implementation Status
+
+- [x] Python virtual environment setup.
+- [x] Django installation.
+- [x] Django REST Framework installation.
+- [x] Django project initialized.
+- [x] Accounts application created and registered.
+- [x] Custom `WarehouseUser` model created using `AbstractUser`.
+- [x] Roles defined: ADMIN, AUDITOR, TECHNICIAN.
+- [x] `AUTH_USER_MODEL` configured.
+- [x] Initial database migrations applied successfully.
+- [x] Installed Django REST Framework SimpleJWT.
+- [x] Configured JWT authentication.
+- [x] Added login endpoint (`/api/token/`).
+- [x] Added token refresh endpoint (`/api/token/refresh/`).
+- [x] Verified token generation using Postman.
+- [x] Created custom management command for demo user seeding.
+- [x] Added environment-based demo credentials.
+- [x] Implemented username and password validation.
+- [x] Implemented secure password hashing.
+- [x] Added atomic database transactions.
+- [x] Implemented repeatable demo user creation and updates.
+- [x] Tested successful seeding and invalid credential scenarios.
+
+### Pending Implementation
+
+- [ ] Backend role-based permissions and authorization.
+- [ ] Admin user management APIs.
+- [ ] Pallet loading and unloading.
+- [ ] Warehouse occupancy management.
+- [ ] Shuttle status management.
+- [ ] Occupancy history and dashboard APIs.
+- [ ] API validation and error handling.
+- [ ] SQLite path configuration using `SQLITE_PATH`.
+- [ ] Backend testing and integration with frontend.
+- [ ] Production deployment configuration.
