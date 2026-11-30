@@ -273,14 +273,25 @@ Daily snapshot
 - [x] Test management command execution
 - [x] Verify daily snapshot idempotency
 
+Admin-user-management
+- [x] Admin-only user creation API
+- [x] User creation serializer with validation
+- [x] Password hashing using set_password()
+- [x] Restrict role assignment to Auditor and Technician
+- [x] Verify Admin access and Technician denial
+- [x] Admin-only user listing API
+- [x] Admin-only user creation API
+- [x] User listing serializer (password excluded)
+- [x] Verify Admin access and Technician denial
+- [x] Admin-only user deactivation API
+- [x] Prevent self-deactivation
+- [x] Preserve user records using is_active
+- [x] Verify deactivated user cannot log in
+- [x] Verify password reset (new password works, old password rejected)
+
+
 ### Pending Implementation
 
-- [ ] Backend role-based permissions and authorization.
-- [ ] Admin user management APIs.
-- [ ] Pallet loading and unloading.
-- [ ] Warehouse occupancy management.
-- [ ] Shuttle status management.
-- [ ] Occupancy history and dashboard APIs.
 - [ ] API validation and error handling.
 - [ ] SQLite path configuration using `SQLITE_PATH`.
 - [ ] Backend testing and integration with frontend.

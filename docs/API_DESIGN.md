@@ -109,3 +109,9 @@ GET /api/accounts/admin-or-technician/ — ADMIN and TECHNICIAN.
 - POST /api/warehouse/load/ — Load a pallet into an available storage location. ADMIN and TECHNICIAN.
 - POST /api/warehouse/unload/ — Unload a pallet from an occupied location. ADMIN and TECHNICIAN.
 
+## 9. User management
+
+PATCH /api/accounts/users/<user_id>/ — update user details.
+PATCH /api/accounts/users/<user_id>/password/ — reset password.
+PATCH /api/accounts/users/<user_id>/deactivate/ — deactivate user.
+
