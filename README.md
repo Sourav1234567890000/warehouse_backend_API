@@ -205,7 +205,15 @@ Invalid configurations were rejected before database operations began.
 - [X] JWT authentication + role authorization.
 - [X] Verified admin access and auditor/technician rejection.
 - [x] Verified admin access (200 OK).
-- [x] Verified auditor and technician rejection (403 Forbidden). 
+- [x] Verified auditor and technician rejection (403 Forbidden).
+- [x] Admin-only API endpoint with role authorization.
+- [x] Auditor-only API endpoint with role authorization.
+- [x] Technician-only API endpoint with role authorization.
+- [x] Tested all three endpoints against all three demo roles. 
+- [x] Implemented custom DRF permission classes for ADMIN, AUDITOR, and TECHNICIAN.
+- [x] Implemented combined permissions for ADMIN/AUDITOR and ADMIN/TECHNICIAN.
+- [x] Created individual-role and combined-role protected API endpoints.
+- [x] Tested all five endpoints against all three demo roles (15 authorization checks).
 
 ### Pending Implementation
 
