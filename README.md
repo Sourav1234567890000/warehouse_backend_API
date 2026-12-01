@@ -332,7 +332,18 @@ SQLlite DB
 
 ### Pending Implementation
 
-- [ ] API validation and error handling.
-- [ ] SQLite path configuration using `SQLITE_PATH`.
-- [ ] Backend testing and integration with frontend.
-- [ ] Production deployment configuration.
+- [ ] Final review of API validation and error handling across all endpoints.
+- [ ] Frontend production deployment and final integration verification.
+- [ ] Final submission verification, including repository SHAs and deployment availability.
+
+### Evaluator Configuration
+
+The root-level `evaluation.json` file configures automated evaluation setup.
+
+It runs the following commands:
+
+1. `seed_demo` — creates or updates evaluation accounts using environment variables.
+2. `seed_warehouse` — initializes warehouse locations and shuttle.
+3. `seed_history` — creates sample occupancy history.
+
+The readiness endpoint is `/health/`, which returns HTTP 200 without authentication.
