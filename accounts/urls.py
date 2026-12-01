@@ -1,7 +1,7 @@
 from django.urls import path
 from .views import AdminOnlyView,AuditorOnlyView
 from .views import TechnicianOnlyView,UpdateUserView,DeactivateUserView,ResetPasswordView
-from .views import AdminOrAuditorView, AdminOrTechnicianView,AdminUserCreateView
+from .views import AdminOrAuditorView, AdminOrTechnicianView,AdminUserCreateView,CurrentUserView
 
 urlpatterns = [
     path('admin-only/', AdminOnlyView.as_view(), name='admin-only'),
@@ -13,4 +13,5 @@ urlpatterns = [
     path("users/<int:user_id>/", UpdateUserView.as_view(), name="update-user"),
     path("users/<int:user_id>/deactivate/",DeactivateUserView.as_view(),name="deactivate-user"),
     path("users/<int:user_id>/password/",ResetPasswordView.as_view(),name="reset-user-password"),
+    path("me/", CurrentUserView.as_view(), name="current-user"),
 ]

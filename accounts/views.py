@@ -161,3 +161,18 @@ class ResetPasswordView(APIView):
                 "success": True,
                 "message": "Password reset successfully."
             })
+
+
+class CurrentUserView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+
+        return Response({
+            "id": user.id,
+            "username": user.username,
+            "email": user.email,
+            "role": user.role,
+            "is_active": user.is_active,
+        })

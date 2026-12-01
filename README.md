@@ -145,6 +145,37 @@ Application roles are separate from Django's built-in staff and superuser permis
 
 A custom Django management command is available to create the three evaluation accounts.
 
+markdown
+### Seed warehouse data
+
+python manage.py <your_warehouse_seed_command>
+
+Creates locations A1–E5 and the default shuttle. Safe to run again.
+
+2. Hosted setup
+
+markdown
+## Local and hosted differences
+- Local uses SQLite (`SQLITE_PATH` optional).
+- Hosted uses Postgres through `DATABASE_URL`.
+- Hosted also sets `SECRET_KEY`, `DEBUG=False`, `DJANGO_ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS`.
+- `select_for_update()` locks rows on Postgres; SQLite ignores it.
+
+3. Occupancy history
+
+markdown
+## Occupancy history
+One row per date. Load and unload update that day's counts.
+A day with no activity may have no row.
+
+4. Limitations
+
+markdown
+## Known limitations
+- Unload uses the location only, so a stale screen could unload a newer pallet.
+- Unloaded pallet numbers and barcodes cannot be reused.
+
+
 ### Environment Variables
 
 The seed command reads six environment variables:
